@@ -1,0 +1,89 @@
+
+<div class="max-w-lg mx-auto m-10 p-6 bg-green-600 rounded-lg shadow-lg">
+  <h2 class="text-white text-3xl font-medium text-center p-2">Login Form</h2>
+
+  @if( errorMessage().length > 0 ) {
+    <div class="flex m-2 items-center p-4 text-sm text-red-800 border border-red-600 rounded-lg bg-red-50 " role="alert">
+              <svg class="shrink-0 inline w-4 h-4 me-3" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M10 .5a9.5 9.5 0 1 0 9.5 9.5A9.51 9.51 0 0 0 10 .5ZM9.5 4a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3ZM12 15H8a1 1 0 0 1 0-2h1v-3H8a1 1 0 0 1 0-2h2a1 1 0 0 1 1 1v4h1a1 1 0 0 1 0 2Z"/>
+              </svg>
+              <span class="sr-only">Info</span>
+            <div>
+          <span class="font-medium">{{errorMessage()}}</span>
+          </div>
+        </div>
+  }
+  <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+
+
+    <div class="m-3">
+      <label for="helper-text" class="block mb-2 text-sm font-medium text-white">Your Email</label>
+      <input formControlName="email" type="email" id="helper-text" aria-describedby="helper-text-explanation" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full p-2.5  dark:bg-gray dark:border-gray-600 dark:placeholder-gray-400 dark:focus:ring-green-500 dark:focus:border-green-500" placeholder="name@flowbite.com">
+
+
+      @if (loginForm.get('email')?.errors && (loginForm.get('email')?.touched || loginForm.get('email')?.dirty)) {
+        @if (loginForm.get('email')?.errors?.['required']) {
+          <div class="flex m-2 items-center p-4 text-sm text-red-800 border border-red-600 rounded-lg bg-red-50 " role="alert">
+              <svg class="shrink-0 inline w-4 h-4 me-3" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M10 .5a9.5 9.5 0 1 0 9.5 9.5A9.51 9.51 0 0 0 10 .5ZM9.5 4a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3ZM12 15H8a1 1 0 0 1 0-2h1v-3H8a1 1 0 0 1 0-2h2a1 1 0 0 1 1 1v4h1a1 1 0 0 1 0 2Z"/>
+              </svg>
+              <span class="sr-only">Info</span>
+            <div>
+          <span class="font-medium">Your email is required..</span>
+          </div>
+        </div>
+        }@else if(loginForm.get('email')?.errors?.['email']) {
+          <div class="flex m-2 items-center p-4 text-sm text-red-800 border border-red-600 rounded-lg bg-red-50 " role="alert">
+              <svg class="shrink-0 inline w-4 h-4 me-3" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M10 .5a9.5 9.5 0 1 0 9.5 9.5A9.51 9.51 0 0 0 10 .5ZM9.5 4a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3ZM12 15H8a1 1 0 0 1 0-2h1v-3H8a1 1 0 0 1 0-2h2a1 1 0 0 1 1 1v4h1a1 1 0 0 1 0 2Z"/>
+              </svg>
+              <span class="sr-only">Info</span>
+            <div>
+          <span class="font-medium">Your email must be valid..</span>
+          </div>
+        </div>
+        }
+      }
+
+    </div>
+
+    <div class="m-3">
+      <label for="helper-text" class="block mb-2 text-sm font-medium  text-white">Your Password</label>
+      <input formControlName="password" type="password" id="helper-text" aria-describedby="helper-text-explanation" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full p-2.5  dark:bg-gray dark:border-gray-600 dark:placeholder-gray-400 dark:focus:ring-green-500 dark:focus:border-green-500" placeholder="enter your password">
+
+      @if (loginForm.get('password')?.errors && (loginForm.get('password')?.touched || loginForm.get('password')?.dirty)) {
+        @if (loginForm.get('password')?.errors?.['required']) {
+          <div class="flex m-2 items-center p-4 text-sm text-red-800 border border-red-600 rounded-lg bg-red-50 " role="alert">
+              <svg class="shrink-0 inline w-4 h-4 me-3" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M10 .5a9.5 9.5 0 1 0 9.5 9.5A9.51 9.51 0 0 0 10 .5ZM9.5 4a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3ZM12 15H8a1 1 0 0 1 0-2h1v-3H8a1 1 0 0 1 0-2h2a1 1 0 0 1 1 1v4h1a1 1 0 0 1 0 2Z"/>
+              </svg>
+              <span class="sr-only">Info</span>
+            <div>
+          <span class="font-medium">Your Password is required..</span>
+          </div>
+        </div>
+        }@else if(loginForm.get('password')?.errors?.['pattern']) {
+          <div class="flex m-2 items-center p-4 text-sm text-red-800 border border-red-600 rounded-lg bg-red-50 " role="alert">
+              <svg class="shrink-0 inline w-4 h-4 me-3" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M10 .5a9.5 9.5 0 1 0 9.5 9.5A9.51 9.51 0 0 0 10 .5ZM9.5 4a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3ZM12 15H8a1 1 0 0 1 0-2h1v-3H8a1 1 0 0 1 0-2h2a1 1 0 0 1 1 1v4h1a1 1 0 0 1 0 2Z"/>
+              </svg>
+              <span class="sr-only">Info</span>
+            <div>
+          <span class="font-medium">Your Password must be valid (must contain a capital letter and numbers)</span>
+          </div>
+        </div>
+        }
+      }
+    </div>
+
+    <div class="flex justify-center m-3">
+      <button [disabled]="!loginForm.valid" class="p-2 cursor-pointer  disabled:cursor-not-allowed disabled:bg-gray-300 text-green-700 bg-white rounded w-1/4 " type="submit">Login
+        @if(isLoading()){
+          <i class="fa-solid fa-spinner fa-spin"></i>
+        }
+        </button>
+    </div>
+</form>
+</div>
+
+

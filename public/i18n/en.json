@@ -1,0 +1,11 @@
+{
+  "home" : "Home",
+  "cart" : "Cart",
+  "brands": "Brands",
+  "products": "Products",
+  "categories": "Categories",
+  "login": "Login",
+  "register": "Register",
+  "logout": "Logout"
+
+}

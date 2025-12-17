@@ -1,0 +1,24 @@
+<div class="p-6 bg-gray-50 min-h-screen">
+
+  <div class="max-w-3xl mx-auto bg-white rounded-xl shadow-lg overflow-hidden mb-8 hover:shadow-2xl transition transform hover:-translate-y-1 cursor-pointer">
+    <img [src]="specificCategory()?.image || 'https://via.placeholder.com/400x250'" 
+        alt="{{specificCategory()?.name}}" 
+        class="w-full h-64 object-cover">
+    <div class="p-6 text-center bg-green-500">
+      <h2 class="text-3xl font-bold text-green-900">{{ specificCategory()?.name || 'Loading...' }}</h2>
+    </div>
+  </div>
+<hr class="my-8 border-gray-300">
+  <h3 class="text-2xl p-6 font-semibold text-green-700 mb-4 ">Subcategories</h3>
+  <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6  ">
+    @for (sub of subcategories(); track sub._id) {
+    <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transform transition hover:-translate-y-1 cursor-pointer ">
+        <div class="p-4 text-center border-gray-300 hover:bg-green-300">
+            <h4 class="font-semibold text-green-900">{{ sub.name }}</h4>
+        </div>
+    </div>
+    }
+    
+    </div>
+
+</div>

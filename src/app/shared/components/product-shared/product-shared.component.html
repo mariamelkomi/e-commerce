@@ -1,0 +1,24 @@
+<p class="text-3xl text-green-700 font-semibold my-3 text-center p-5">Popular Products </p>
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 p-4">
+
+  @for (item of products(); track item._id) {
+    <app-card [oneProduct]="item"></app-card>
+  }
+
+  <div class="col-span-4 flex justify-center items-center space-x-4 mt-4">
+  <button class="bg-green-700 text-white font-semibold p-3 rounded-xl" (click)="prevPage()" [disabled]="currentPage() === 1">
+   <i class="fa-notdog fa-solid fa-angle-left"></i>
+  </button>
+
+  <span class="font-semibold text-lg ">
+    Page {{ currentPage() }} of {{ metadata()?.numberOfPages }}
+  </span>
+
+  <button class="bg-green-700 text-white font-semibold p-3 rounded-xl" (click)="nextPage()" 
+          [disabled]="currentPage() === metadata()?.numberOfPages">
+   <i class="fa-notdog fa-solid fa-angle-right"></i>
+  </button>
+</div>
+</div>
+
+

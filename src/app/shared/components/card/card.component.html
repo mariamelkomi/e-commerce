@@ -1,0 +1,44 @@
+<div class="group bg-gradient-to-br from-emerald-800 via-emerald-700 to-emerald-600 rounded-xl shadow-md overflow-hidden transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:scale-[1.03] cursor-pointer max-w-[320px]">
+
+  <div [routerLink]="['/details' , oneProduct._id] "class="relative h-50">
+    <img
+      [src]="oneProduct.imageCover"
+      alt="Card image"
+      class="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition duration-300"
+    />
+    <div class="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition"></div>
+  </div>
+
+  <div routerLink="/details" class="p-3">
+    <h3 class="text-white font-semibold text-sm leading-tight">
+      {{oneProduct.title | titlecase}}
+    </h3>
+    <p class="text-emerald-100 text-xs mt-1 line-clamp-2">
+      {{oneProduct.category.name | uppercase}}
+    </p>
+    <h3 class="text-white text-lg mt-1 line-clamp-2">
+      {{oneProduct.price}}$
+    </h3>
+
+  </div>
+  <div class="flex justify-between items-center m-3">
+      <button (click)="addToCart(oneProduct._id)"
+        class="text-[13px] cursor-pointer font-semibold px-6 py-3 bg-white/30 text-white rounded-md transition hover:bg-white/50"
+      >
+        Add to Cart
+      </button>
+      <div class="flex items-center gap-1 text-white text-sm">
+        <svg
+        xmlns="http://www.w3.org/2000/svg"
+        class="w-4 h-4 text-yellow-300 fill-yellow-300 transition group-hover:scale-110"
+        viewBox="0 0 24 24"
+      >
+        <path
+          d="M12 .587l3.668 7.431L24 9.753l-6 5.854L19.335 24 12 19.897 4.665 24 6 15.607 0 9.753l8.332-1.735L12 .587z"
+        />
+      </svg>
+      <span>{{oneProduct.ratingsAverage}}</span>
+      </div>
+
+    </div>
+</div>
